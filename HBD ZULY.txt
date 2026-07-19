@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Zuly!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#5B86E5,#36D1DC);
+    overflow:hidden;
+    padding:20px;
+}
+
+.card{
+    width:800px;
+    max-width:95%;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:25px;
+    padding:45px;
+    color:white;
+    text-align:center;
+    animation:fade .9s ease;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:22px;
+    font-weight:400;
+    margin-bottom:25px;
+}
+
+p{
+    line-height:1.9;
+    font-size:17px;
+    text-align:justify;
+}
+
+button{
+    margin-top:35px;
+    padding:14px 35px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#2b6cb0;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#surprise{
+    margin-top:30px;
+    display:none;
+    font-size:28px;
+    animation:pop .6s;
+}
+
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    width:45px;
+    height:60px;
+    border-radius:50%;
+    animation:float 12s linear infinite;
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    width:2px;
+    height:80px;
+    background:white;
+    transform:translateX(-50%);
+    top:60px;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-130vh);
+    }
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pop{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🎉 Happy Birthday 🎂</h1>
+<h2><b>Zuly Prasetyo</b> • 21 Tahun</h2>
+
+<p>
+Selamat ulang tahun yang ke-21, Zuly.
+Semoga di usia yang baru ini kamu selalu diberi kesehatan, kebahagiaan, dan hati yang kuat dalam menjalani setiap proses kehidupan.
+</p>
+
+<br>
+
+<p>
+Katanya, semakin bertambah usia, semakin banyak pula pilihan yang datang. Semoga di setiap persimpangan hidup, kamu selalu diberi kebijaksanaan untuk memilih yang terbaik, keberanian untuk melangkah, dan keteguhan untuk menjalani setiap keputusan yang telah dipilih.
+</p>
+
+<br>
+
+<p>
+Semoga perjuanganmu menjalani kuliah sambil bekerja selalu dimudahkan. Semoga setiap lelahmu menjadi jalan menuju masa depan yang lebih indah, setiap usahamu membawa keberkahan, dan semoga semua impian yang sedang kamu perjuangkan satu per satu dapat terwujud.
+</p>
+
+<br>
+
+<p>
+Terima kasih sudah memilih menjadi orang baik di tengah kehidupan yang penuh dengan pilihan. Semoga semua kebaikan yang kamu berikan kembali kepadamu berkali-kali lipat, melalui cara-cara yang bahkan tidak pernah kamu sangka.
+</p>
+
+<br>
+
+<p style="text-align:center;">
+Selamat menikmati bab baru di usia 21 tahun.
+Semoga hidupmu dipenuhi orang-orang baik, kesempatan yang luas, dan doa-doa yang segera menjadi nyata.
+</p>
+
+<button onclick="showWish()">Klik Hadiahnya 🎁</button>
+
+<div id="surprise">
+❤️ Happy 21st Birthday, Zuly! ❤️<br>
+Semoga semesta selalu berpihak pada orang sebaik kamu.
+</div>
+
+</div>
+
+<script>
+
+function showWish(){
+    document.getElementById("surprise").style.display="block";
+}
+
+const colors=["#ff6b6b","#ffd93d","#6bcB77","#4d96ff","#ff85c0","#ffffff"];
+
+for(let i=0;i<25;i++){
+    const b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"vw";
+    b.style.background=colors[Math.floor(Math.random()*colors.length)];
+    b.style.animationDuration=(8+Math.random()*8)+"s";
+    b.style.animationDelay=Math.random()*6+"s";
+    document.body.appendChild(b);
+}
+
+</script>
+
+</body>
+</html>
